@@ -25,5 +25,5 @@ pub fn main() !void {
         },
     };
 
-    try cli.start(&commands, &options, true);
+    try cli.start(&commands, &options, false);
 }
