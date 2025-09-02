@@ -62,8 +62,9 @@ pub fn start(commands: []const command, options: []const option, debug: bool) !v
 
 pub fn startWithArgs(commands: []const command, options: []const option, args: anytype, debug: bool) !void {
     if (args.len < 2) {
-        if (debug) std.debug.print("No commands provided by user!\n", .{});
-        return Error.NoArgsProvided;
+        std.debug.print("Usage: zig-cli <command> [options]\n", .{});
+        std.debug.print("Try 'zig-cli help' for more information.\n", .{});
+        return;
     }
 
     const command_name = args[1];
