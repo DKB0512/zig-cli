@@ -25,7 +25,7 @@ pub const methods: type = struct {
 
         // Handler for the "Help" command
         pub fn helpFn(_: []const cli.option) bool {
-            std.debug.print("Usage: my-cli <command> [options]\n" ++
+            std.debug.print("Usage: zig-cli <command> [options]\n" ++
                 "Commands:\n" ++
                 "  hello    Greet someone\n" ++
                 "  help     Show this help message\n" ++
