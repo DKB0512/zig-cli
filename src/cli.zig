@@ -62,8 +62,15 @@ pub fn start(commands: []const command, options: []const option, debug: bool) !v
 
 pub fn startWithArgs(commands: []const command, options: []const option, args: anytype, debug: bool) !void {
     if (args.len < 2) {
-        std.debug.print("Usage: zig-cli <command> [options]\n", .{});
-        std.debug.print("Try 'zig-cli help' for more information.\n", .{});
+        const stdout_file = std.fs.File.stdout();
+
+        var buffer: [1024]u8 = undefined;
+        var writer = stdout_file.writer(&buffer);
+
+        try writer.interface.print("Usage: zig-cli <command> [options]\n", .{});
+        try writer.interface.print("Try 'zig-cli help' for more information.\n", .{});
+
+        try writer.interface.flush();
         return;
     }
 
